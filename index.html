@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Estimating π with Monte Carlo</title>
+    <meta
+      name="description"
+      content="An interactive Monte Carlo simulation that estimates pi by scattering random points over a square."
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Estimating π with Monte Carlo</h1>
+      <p class="intro">
+        Random points are scattered over a square with a circle inscribed in it.
+        The circle covers π/4 of the square, so the fraction of points landing
+        inside it, multiplied by 4, approaches π.
+      </p>
+
+      <canvas
+        id="board"
+        width="600"
+        height="600"
+        role="img"
+        aria-label="Random points plotted over a square with an inscribed circle"
+      ></canvas>
+
+      <div class="controls">
+        <button id="toggle" type="button">Start</button>
+        <button id="reset" type="button">Reset</button>
+        <label for="speed">
+          Points per frame
+          <input id="speed" type="range" min="1" max="1000" value="50" />
+          <output id="speed-value" for="speed">50</output>
+        </label>
+      </div>
+
+      <dl class="stats">
+        <div>
+          <dt>Points</dt>
+          <dd id="total">0</dd>
+        </div>
+        <div>
+          <dt>Inside circle</dt>
+          <dd id="inside">0</dd>
+        </div>
+        <div>
+          <dt>Estimate of π</dt>
+          <dd id="estimate">–</dd>
+        </div>
+        <div>
+          <dt>Error</dt>
+          <dd id="error">–</dd>
+        </div>
+      </dl>
+
+      <p class="back"><a href="/">← Back to averysdavis.com</a></p>
+    </main>
+
+    <script src="./sim.js"></script>
+  </body>
+</html>
