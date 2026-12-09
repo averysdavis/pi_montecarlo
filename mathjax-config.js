@@ -25,6 +25,8 @@
       macros: {},
     },
     output: {
+      // Size of math relative to the surrounding text (1 = same size).
+      scale: 1.2,
       // Wide display equations scroll sideways instead of overflowing the page.
       displayOverflow: 'scroll',
     },

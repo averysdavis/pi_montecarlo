@@ -517,7 +517,8 @@ a:hover {
 /* ---------- Math (MathJax) ---------- */
 
 /* MathJax sizes glyphs from the surrounding text and inherits its colour, so
-   math follows the theme on its own. Only display equations need layout. */
+   math follows the theme on its own (its size relative to the text is set by
+   output.scale in mathjax-config.js). Only display equations need layout. */
 mjx-container[display='true'] {
   margin: 1.5rem 0;
 }
