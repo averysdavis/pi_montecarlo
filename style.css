@@ -54,10 +54,10 @@
   --color-control-border: #767b83;
   --color-surface-subtle: rgba(35, 39, 46, 0.035);
 
-  /* Simulation points. Inside takes the site accent; outside takes the
-     site green, darkened here so it holds up against the paper. */
-  --sim-inside: var(--color-accent);
-  --sim-outside: #4a7335;
+  /* Simulation points. Deeper takes on the site accent and site green, so
+     the 2px dots stand out against the paper. */
+  --sim-inside: #400d26;
+  --sim-outside: #173a0c;
   --sim-outline: var(--color-fg-bold);
 
   --font-display: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
@@ -114,6 +114,7 @@
   --color-control-border: #8b929c;
   --color-surface-subtle: rgba(255, 255, 255, 0.04);
 
+  --sim-inside: var(--color-accent);
   --sim-outside: #9cc283;
 }
 

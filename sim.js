@@ -1,6 +1,6 @@
 'use strict';
 
-/* ---------- Theme toggle and mobile menu ---------- */
+/* theme toggle & mobile menu */
 
 const root = document.documentElement;
 const themeBtn = document.getElementById('theme-toggle');
@@ -40,7 +40,7 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-/* ---------- Simulation ---------- */
+/* Sim */
 
 const canvas = document.getElementById('board');
 const ctx = canvas.getContext('2d');
