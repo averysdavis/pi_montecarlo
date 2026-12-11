@@ -56,8 +56,8 @@ const insideEl = document.getElementById('inside');
 const estimateEl = document.getElementById('estimate');
 const errorEl = document.getElementById('error');
 
-// Points are drawn onto two offscreen layers, one per colour. Keeping them
-// apart lets a theme switch recolour every existing point in one fill
+// Points are drawn onto two offscreen layers, one per color. Keeping them
+// apart lets a theme switch recolor every existing point in one fill
 // instead of having to remember millions of coordinates.
 function makeLayer() {
   const layer = document.createElement('canvas');
