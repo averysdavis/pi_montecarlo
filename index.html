@@ -126,12 +126,6 @@
       <main id="main-content" class="page-main" tabindex="-1">
         <p class="eyebrow">Simulation</p>
         <h1 class="page-title">Estimating \(\pi\) with Monte Carlo</h1>
-        <p class="page-subtitle">
-          Random points are scattered over a square with a circle inscribed in
-          it. The circle covers \(\frac{\pi}{4}\) of the square, so the fraction of points
-          landing inside it, multiplied by 4, approaches \(\pi\).
-        </p>
-
         <canvas
           id="board"
           width="600"
@@ -145,15 +139,14 @@
           <li><span class="swatch swatch--outside"></span>Outside circle</li>
         </ul>
 
-        <div class="controls">
-          <button id="toggle" class="button" type="button">Start</button>
-          <button id="reset" class="button button-secondary" type="button">Reset</button>
-          <label class="speed" for="speed">
-            <span>Points per frame</span>
-            <input id="speed" type="range" min="1" max="1000" value="50" />
-            <output id="speed-value" for="speed">50</output>
+        <form id="controls" class="controls">
+          <label class="count" for="count">
+            <span>Points to add</span>
+            <input id="count" type="number" min="1" max="100000" step="1" value="1000" required />
           </label>
-        </div>
+          <button class="button" type="submit">Add points</button>
+          <button id="reset" class="button button-secondary" type="button">Reset</button>
+        </form>
 
         <dl class="readout">
           <div>
@@ -173,6 +166,12 @@
             <dd id="error">–</dd>
           </div>
         </dl>
+
+        <p class="explanation">
+          Random points are scattered over a square with a circle inscribed in
+          it. The circle covers \(\frac{\pi}{4}\) of the square, so the fraction of points
+          landing inside it, multiplied by 4, approaches \(\pi\).
+        </p>
       </main>
 
       <footer class="site-footer">

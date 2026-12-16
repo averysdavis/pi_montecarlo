@@ -47,10 +47,9 @@ const ctx = canvas.getContext('2d');
 const SIZE = canvas.width;
 const DOT = 2;
 
-const toggleBtn = document.getElementById('toggle');
+const controls = document.getElementById('controls');
 const resetBtn = document.getElementById('reset');
-const speedInput = document.getElementById('speed');
-const speedValue = document.getElementById('speed-value');
+const countInput = document.getElementById('count');
 const totalEl = document.getElementById('total');
 const insideEl = document.getElementById('inside');
 const estimateEl = document.getElementById('estimate');
@@ -70,8 +69,6 @@ const layers = { inside: makeLayer(), outside: makeLayer() };
 
 let total = 0;
 let inside = 0;
-let running = false;
-let frameId = null;
 let colors = readColors();
 
 function readColors() {
@@ -147,40 +144,24 @@ function updateStats() {
   errorEl.textContent = `${error.toFixed(6)} (${((error / Math.PI) * 100).toFixed(3)}%)`;
 }
 
-function tick() {
-  addPoints(Number(speedInput.value));
-  render();
-  updateStats();
-  frameId = requestAnimationFrame(tick);
-}
-
-function setRunning(next) {
-  running = next;
-  toggleBtn.textContent = running ? 'Pause' : total > 0 ? 'Resume' : 'Start';
-  if (running) {
-    frameId = requestAnimationFrame(tick);
-  } else if (frameId !== null) {
-    cancelAnimationFrame(frameId);
-    frameId = null;
-  }
-}
-
 function reset() {
-  setRunning(false);
   total = 0;
   inside = 0;
   layers.inside.clearRect(0, 0, SIZE, SIZE);
   layers.outside.clearRect(0, 0, SIZE, SIZE);
   render();
   updateStats();
-  toggleBtn.textContent = 'Start';
 }
 
-toggleBtn.addEventListener('click', () => setRunning(!running));
-resetBtn.addEventListener('click', reset);
-speedInput.addEventListener('input', () => {
-  speedValue.textContent = speedInput.value;
+// Submitting covers both the button and Enter in the field, and the browser
+// blocks it when the count is outside the input's min/max.
+controls.addEventListener('submit', (event) => {
+  event.preventDefault();
+  addPoints(countInput.valueAsNumber);
+  render();
+  updateStats();
 });
+resetBtn.addEventListener('click', reset);
 
 applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
 reset();
