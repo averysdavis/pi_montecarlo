@@ -1,6 +1,6 @@
 /* Part 1.3: one estimate per sample size. Not used by site */
 
-// mulberry32, seeded like set.seed(42) in R so runs are repeatable
+// mulberry32, seeded
 function makeRandom(seed) {
   return function () {
     seed = (seed + 0x6D2B79F5) | 0;
