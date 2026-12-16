@@ -7,10 +7,10 @@
 /* ---------- Simulation colors ---------- */
 
 :root {
-  /* Simulation points. Deeper takes on the site accent and site green, so
+  /* Simulation points: blue inside, red outside. Both are deep enough that
      the 2px dots stand out against the paper. */
-  --sim-inside: #400d26;
-  --sim-outside: #173a0c;
+  --sim-inside: #1f4fd8;
+  --sim-outside: #d02020;
   --sim-outline: var(--color-fg-bold);
 }
 
