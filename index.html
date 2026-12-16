@@ -30,6 +30,9 @@
       type="font/woff2"
       crossorigin
     />
+    <!-- Order matters: site-sync.js inserts the main site's stylesheet between
+         these two. -->
+    <link id="site-fallback" rel="stylesheet" href="./site-fallback.css" />
     <link rel="stylesheet" href="./style.css" />
     <!-- Math typesetting. The small config loads first and eagerly, so
          typesetMath() exists for any later script; MathJax itself is deferred
@@ -142,7 +145,7 @@
         <form id="controls" class="controls">
           <label class="count" for="count">
             <span>Points to add</span>
-            <input id="count" type="number" min="1" max="100000" step="1" value="1000" required />
+            <input id="count" type="number" min="1" max="100000" step="1" value="5" required />
           </label>
           <button class="button" type="submit">Add points</button>
           <button id="reset" class="button button-secondary" type="button">Reset</button>
@@ -180,5 +183,6 @@
     </div>
 
     <script src="./sim.js"></script>
+    <script src="./site-sync.js"></script>
   </body>
 </html>
